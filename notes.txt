@@ -1,0 +1,61 @@
+Branch Based CI – Important Commands
+1. Go to Project Folder
+cd branch-ci-demo
+2. Initialize Git Repository
+git init
+3. Create Workflow Folder
+mkdir -p .github/workflows
+4. Create Workflow File
+touch .github/workflows/branch-ci.yml
+5. Add Workflow YAML Code
+name: Branch Based CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  branch-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Display current branch
+        run: echo "Workflow running on branch: ${{ github.ref_name }}"
+
+      - name: Run basic validation
+        run: echo "Code validation completed"
+6. Add and Commit Files
+git add .
+git commit -m "Added branch based CI workflow"
+7. Create Main Branch and Push
+git checkout -b main
+git push -u origin main
+8. Create Develop Branch and Push
+git checkout -b develop
+git push -u origin develop
+9. Create Feature Branch and Push
+git checkout -b feature-login
+git push -u origin feature-login
+Expected Result
+Branch	Workflow Run
+main	Yes
+develop	Yes
+feature-login	No
+Common Error Fix
+Error
+error: src refspec main does not match any
+Fix
+
+Pehle commit karo:
+
+git add .
+git commit -m "Initial commit"
+
+Fir push karo:
+
+git push -u origin main
